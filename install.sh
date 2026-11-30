@@ -28,20 +28,24 @@ THEME_ID="info.gladtech.gladnord"
 REPO_TARBALL="https://codeload.github.com/GladTechInfo/gladNord/tar.gz/refs/heads/main"
 STORE_API="https://api.kde-look.org/ocs/v1/content/data"
 
-# KDE Store entries (the same ones gladNord's metadata.json lists as dependencies)
-#  store id   file#  kind        name
+# KDE Store entries (the same ones gladNord's metadata.json lists as dependencies).
+# "skip if found": an icon/cursor theme folder; when it already exists (system or user), no download.
+#  store id   file#  kind        skip if found       name
 COMPONENTS=(
-  "1166289    1      icons       Papirus icons"
-  "1360254    3      cursors     Oreo grey cursors"
-  "1801631    1      colors      Nordic bluish colour scheme"
-  "1326274    1      aurorae     Nordic window decoration"
-  "2144212    1      applet      Andromeda Launcher"
-  "2350434    1      applet      Fancy Tasks NG"
-  "2130967    1      applet      Panel Colorizer"
-  "2136505    1      applet      Netspeed Widget"
-  "2349879    1      applet      Advanced Weather Widget"
-  "1197828    1      wallpaper   Vallpaper wallpaper plugin"
+  "1166289    1      icons       Papirus             Papirus icons"
+  "1360254    3      cursors     oreo_grey_cursors   Oreo grey cursors"
+  "1801631    1      colors      -                   Nordic bluish colour scheme"
+  "1326274    1      aurorae     -                   Nordic window decoration"
+  "2144212    1      applet      -                   Andromeda Launcher"
+  "2350434    1      applet      -                   Fancy Tasks NG"
+  "2130967    1      applet      -                   Panel Colorizer"
+  "2136505    1      applet      -                   Netspeed Widget"
+  "2349879    1      applet      -                   Advanced Weather Widget"
+  "1197828    1      wallpaper   -                   Vallpaper wallpaper plugin"
 )
+
+# Folders searched for an existing icon/cursor theme
+ICON_DIRS=(/usr/share/icons /usr/local/share/icons "$HOME/.icons" "${XDG_DATA_HOME:-$HOME/.local/share}/icons")
 
 # Fonts: only these faces are taken from the Nerd Fonts archive
 FONT_URL="https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/Noto.tar.xz"
@@ -69,14 +73,22 @@ die()  { printf 'error: %s\n' "$*" >&2; exit 1; }
 # need: stop early when a required program is missing
 need() { command -v "$1" >/dev/null 2>&1 || die "'$1' is required but not installed"; }
 
-# fetch: download URL to a file, or to stdout with "-"; uses curl, or wget where curl is missing
+# fetch: download URL to a file, or to stdout with "-"; uses curl, or wget where curl is missing.
+# Retries with a pause, because the KDE Store answers "429 Too Many Requests" to bursts of downloads.
 fetch() {
   local url=$1 out=$2 secs=$3
   if command -v curl >/dev/null 2>&1; then
-    curl -fsSL -m "$secs" -o "$out" "$url"
+    curl -fsSL -m "$secs" --retry 5 --retry-delay 20 -o "$out" "$url"
   else
-    wget -q -T "$secs" -O "$out" "$url"
+    wget -q -T "$secs" --tries=6 --waitretry=20 --retry-on-http-error=429,500,502,503,504 -O "$out" "$url"
   fi
+}
+
+# theme_present: true when an icon or cursor theme folder of that name already exists
+theme_present() {
+  local d
+  for d in "${ICON_DIRS[@]}"; do [[ -d $d/$1 ]] && return 0; done
+  return 1
 }
 
 # xml_field: read <name>value</name> from a store API reply (no XML tool needed)
@@ -131,7 +143,11 @@ echo
 # ══════════════════════════════════════════════════════════════════════════════ components
 
 for row in "${COMPONENTS[@]}"; do
-  read -r id n kind name <<<"$row"
+  read -r id n kind skip name <<<"$row"
+  if [[ $skip != - ]] && theme_present "$skip"; then
+    say "$name" "already present"
+    continue
+  fi
   file=$(store_fetch "$id" "$n" "$WORK")
   case $kind in
     icons|cursors) tar -xf "$file" -C "$DIR_ICONS" ;;
