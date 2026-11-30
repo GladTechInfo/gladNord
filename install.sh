@@ -161,7 +161,9 @@ done
 
 # ══════════════════════════════════════════════════════════════════════════════ fonts
 
-if fc-list : family | grep -qx 'NotoSans Nerd Font.*' && fc-list : family | grep -q '^NotoMono Nerd Font Mono'; then
+# (the list is read into a variable first: `fc-list | grep -q` fails under pipefail when grep stops early)
+families=$(fc-list : family)
+if grep -q '^NotoSans Nerd Font' <<<"$families" && grep -q '^NotoMono Nerd Font Mono' <<<"$families"; then
   say "Noto Nerd Fonts" "already present"
 else
   fetch "$FONT_URL" "$WORK/Noto.tar.xz" 900 || die "font download failed"
