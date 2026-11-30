@@ -1,6 +1,6 @@
 # gladNord extras
 
-Plasma does not install these from a global theme; they are copies for an installer (or by hand).
+Since 1.3 the KDE Store install (dependencies) and install.sh fetch these from the KDE Store; these copies are for manual installs.
 
 | Folder | Install to | Source |
 |---|---|---|

@@ -22,33 +22,51 @@ A dark Nord-style **global theme for KDE Plasma 6**, with an optional complete d
 
 ## Install
 
-1. Install the parts the theme names (a global theme cannot install them itself):
-   - [Papirus icons](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme)
-   - [Oreo cursors](https://github.com/varlesh/oreo-cursors)
-   - [Nordic](https://github.com/EliverLara/Nordic): colour scheme `nordicbluish` and the Aurorae window decoration
-   - [Noto Nerd Fonts](https://www.nerdfonts.com)
-2. Install the theme:
-   ```sh
-   kpackagetool6 --type Plasma/LookAndFeel --install info.gladtech.gladnord
-   ```
-   or get it from the KDE Store (System Settings → Colours & Themes → Global Theme → Get New…).
-3. For the layout, install the extra widgets first (see below), then apply gladNord in
-   System Settings → Colours & Themes → Global Theme and tick **Desktop and window layout**.
-   Leave it unticked to change only the look.
+### One command (everything, including fonts)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/GladTechInfo/gladNord/main/install.sh | bash
+# or, where curl is missing:
+wget -qO- https://raw.githubusercontent.com/GladTechInfo/gladNord/main/install.sh | bash
+```
+
+For your user only, no sudo. It installs Papirus, the Oreo grey cursors, the Nordic bluish colour scheme, the
+Nordic window decoration, the five panel widgets and the Vallpaper plugin from the KDE Store (checking the
+store's MD5 sums), the NotoSans/NotoMono Nerd Fonts from the Nerd Fonts release, then gladNord, and applies
+it. It asks before applying the panel layout; `--layout`, `--no-layout` and `--no-apply` skip the question.
+
+### One click (from the KDE Store)
+
+System Settings → Colours & Themes → Global Theme → **Get New…** → search **gladNord** → Install.
+The icons, cursors, colour scheme, window decoration, widgets and wallpaper plugin are installed with it.
+Only the fonts are not on the KDE Store: install
+[Noto Nerd Fonts](https://www.nerdfonts.com) yourself, or use the command above.
+
+Then apply gladNord; tick **Desktop and window layout** for the panels, leave it unticked to change only the look.
+
+### Components
+
+| Part | Source |
+|---|---|
+| Papirus icons | [KDE Store 1166289](https://store.kde.org/p/1166289) · [GitHub](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) |
+| Oreo grey cursors | [KDE Store 1360254](https://store.kde.org/p/1360254) · [GitHub](https://github.com/varlesh/oreo-cursors) |
+| Nordic bluish colour scheme | [KDE Store 1801631](https://store.kde.org/p/1801631) · [GitHub](https://github.com/EliverLara/Nordic) |
+| Nordic window decoration | [KDE Store 1326274](https://store.kde.org/p/1326274) |
+| Noto Nerd Fonts | [Nerd Fonts](https://www.nerdfonts.com) |
 
 ### Extra widgets
 
-Copies are in [`info.gladtech.gladnord/contents/extras`](info.gladtech.gladnord/contents/extras) with a README.
-Plasma does not install them from a global theme; copy them by hand or get them from their authors:
+Installed by both methods above. Copies are also in
+[`info.gladtech.gladnord/contents/extras`](info.gladtech.gladnord/contents/extras) with a README:
 
-| Widget | Licence | Install to |
+| Widget | Licence | Store |
 |---|---|---|
-| [Andromeda Launcher](https://github.com/EliverLara/AndromedaLauncher) | GPL-2.0 | `~/.local/share/plasma/plasmoids/` |
-| [Fancy Tasks NG](https://github.com/daydve/FancyTasksNG) | GPL-3.0+ | `~/.local/share/plasma/plasmoids/` |
-| [Panel Colorizer](https://github.com/luisbocanegra/plasma-panel-colorizer) | GPL-3.0 | `~/.local/share/plasma/plasmoids/` |
-| [Netspeed Widget](https://github.com/dfaust/plasma-applet-netspeed-widget) | GPL-2 | `~/.local/share/plasma/plasmoids/` |
-| [Advanced Weather Widget](https://github.com/pnedyalkov91/advanced-weather-widget) | GPL-2.0+ | `~/.local/share/plasma/plasmoids/` |
-| Vallpaper (wallpaper plugin) | GPL-2.0+ | `~/.local/share/plasma/wallpapers/` |
+| [Andromeda Launcher](https://github.com/EliverLara/AndromedaLauncher) | GPL-2.0 | [2144212](https://store.kde.org/p/2144212) |
+| [Fancy Tasks NG](https://github.com/daydve/FancyTasksNG) | GPL-3.0+ | [2350434](https://store.kde.org/p/2350434) |
+| [Panel Colorizer](https://github.com/luisbocanegra/plasma-panel-colorizer) | GPL-3.0 | [2130967](https://store.kde.org/p/2130967) |
+| [Netspeed Widget](https://github.com/dfaust/plasma-applet-netspeed-widget) | GPL-2 | [2136505](https://store.kde.org/p/2136505) |
+| [Advanced Weather Widget](https://github.com/pnedyalkov91/advanced-weather-widget) | GPL-2.0+ | [2349879](https://store.kde.org/p/2349879) |
+| Vallpaper (wallpaper plugin) | GPL-2.0+ | [1197828](https://store.kde.org/p/1197828) |
 
 ## Notes
 

@@ -11,9 +11,21 @@
         "Id": "info.gladtech.gladnord",
         "License": "GPL-3.0-or-later",
         "Name": "gladNord",
-        "Version": "1.2",
+        "Version": "1.3",
         "Website": "https://gladtech.info"
     },
     "Keywords": "Desktop;Workspace;Appearance;Look and Feel;Nord;Nordic;",
-    "X-Plasma-APIVersion": "2"
+    "X-Plasma-APIVersion": "2",
+    "X-KPackage-Dependencies": [
+        "kns://icons.knsrc/api.kde-look.org/1166289",
+        "kns://xcursor.knsrc/api.kde-look.org/1360254?linkid=3",
+        "kns://colorschemes.knsrc/api.kde-look.org/1801631",
+        "kns://window-decorations.knsrc/api.kde-look.org/1326274",
+        "kns://plasmoids.knsrc/api.kde-look.org/2144212",
+        "kns://plasmoids.knsrc/api.kde-look.org/2350434",
+        "kns://plasmoids.knsrc/api.kde-look.org/2130967",
+        "kns://plasmoids.knsrc/api.kde-look.org/2136505",
+        "kns://plasmoids.knsrc/api.kde-look.org/2349879",
+        "kns://wallpaperplugin.knsrc/api.kde-look.org/1197828"
+    ]
 }
