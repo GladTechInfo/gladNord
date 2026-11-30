@@ -1,0 +1,36 @@
+[kdeglobals][General]
+ColorScheme=nordicbluish
+font=NotoSans Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+fixed=NotoMono Nerd Font Mono,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+smallestReadableFont=NotoSans Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+toolBarFont=NotoSans Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+menuFont=NotoSans Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+activeFont=NotoSans Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+
+[kdeglobals][WM]
+font=NotoSans Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+fixed=NotoMono Nerd Font Mono,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+smallestReadableFont=NotoSans Nerd Font,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+toolBarFont=NotoSans Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+menuFont=NotoSans Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+activeFont=NotoSans Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+
+[kdeglobals][KDE]
+widgetStyle=Breeze
+
+[kdeglobals][Icons]
+Theme=Papirus
+
+[plasmarc][Theme]
+name=default
+
+[kcminputrc][Mouse]
+cursorTheme=oreo_grey_cursors
+
+[kwinrc][WindowSwitcher]
+LayoutName=thumbnail_grid
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__Nordic
+NoPlugin=false

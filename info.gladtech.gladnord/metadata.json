@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "GladTech.Info",
+                "Email": ""
+            }
+        ],
+        "Description": "Nordic bluish colours, Nordic window decoration, Breeze style, Papirus icons, Oreo grey cursors, Noto Nerd fonts, with a full desktop and panel layout (top panel, three bottom panels, all widgets). Extra widgets are in contents/extras.",
+        "Id": "info.gladtech.gladnord",
+        "License": "GPL-3.0-or-later",
+        "Name": "gladNord",
+        "Version": "1.2",
+        "Website": "https://gladtech.info"
+    },
+    "Keywords": "Desktop;Workspace;Appearance;Look and Feel;Nord;Nordic;",
+    "X-Plasma-APIVersion": "2"
+}
